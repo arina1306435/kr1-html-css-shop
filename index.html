@@ -55,6 +55,9 @@
           <span class="cart-count" id="cart-count">0</span>
         </button>
       </div>
+        <button class="theme-toggle" id="theme-toggle" aria-label="Переключить тему">
+          <span id="theme-icon">🌙</span>
+        </button>
 
     </div>
   </header>
@@ -74,92 +77,91 @@
     </section>
 
     <!-- ХИТЫ: СЛАЙДЕР -->
-<!-- ХИТЫ: СЛАЙДЕР -->
-<section class="section">
-  <h2 class="section__title">Хиты продаж</h2>
-  <div class="slider">
-    <button class="slider__arrow slider__arrow--prev" id="slider-prev" type="button" aria-label="Предыдущий слайд">‹</button>
-    <div class="slider__viewport">
-      <div class="slider__track" id="slider-track">
+    <section class="section">
+      <h2 class="section__title">Хиты продаж</h2>
+      <div class="slider">
+        <button class="slider__arrow slider__arrow--prev" id="slider-prev" type="button" aria-label="Предыдущий слайд">‹</button>
+        <div class="slider__viewport">
+          <div class="slider__track" id="slider-track">
 
-        <div class="slider__slide">
-          <article class="product-card">
-            <img src="images/monstera.webp" alt="Монстера в горшке" class="product-card__img">
-            <div class="product-card__body">
-              <h3 class="product-card__title">Монстера</h3>
-              <p class="product-card__desc">Эффектная лиана с резными листьями.</p>
-              <p class="product-card__price">2 490 ₽</p>
-              <button type="button" class="btn">В корзину</button>
+            <div class="slider__slide">
+              <article class="product-card">
+                <img src="images/monstera.webp" alt="Монстера в горшке" class="product-card__img">
+                <div class="product-card__body">
+                  <h3 class="product-card__title">Монстера</h3>
+                  <p class="product-card__desc">Эффектная лиана с резными листьями.</p>
+                  <p class="product-card__price">2 490 ₽</p>
+                  <button type="button" class="btn">В корзину</button>
+                </div>
+              </article>
             </div>
-          </article>
-        </div>
 
-        <div class="slider__slide">
-          <article class="product-card">
-            <img src="images/ficus-benjamina.webp" alt="Фикус Бенджамина" class="product-card__img">
-            <div class="product-card__body">
-              <h3 class="product-card__title">Фикус Бенджамина</h3>
-              <p class="product-card__desc">Пышный куст с мелкой глянцевой листвой.</p>
-              <p class="product-card__price">1 890 ₽</p>
-              <button type="button" class="btn">В корзину</button>
+            <div class="slider__slide">
+              <article class="product-card">
+                <img src="images/ficus-benjamina.webp" alt="Фикус Бенджамина" class="product-card__img">
+                <div class="product-card__body">
+                  <h3 class="product-card__title">Фикус Бенджамина</h3>
+                  <p class="product-card__desc">Пышный куст с мелкой глянцевой листвой.</p>
+                  <p class="product-card__price">1 890 ₽</p>
+                  <button type="button" class="btn">В корзину</button>
+                </div>
+              </article>
             </div>
-          </article>
-        </div>
 
-        <div class="slider__slide">
-          <article class="product-card">
-            <img src="images/areca.webp" alt="Пальма Арека" class="product-card__img">
-            <div class="product-card__body">
-              <h3 class="product-card__title">Пальма Арека</h3>
-              <p class="product-card__desc">Воздушная пальма для светлых комнат.</p>
-              <p class="product-card__price">3 290 ₽</p>
-              <button type="button" class="btn">В корзину</button>
+            <div class="slider__slide">
+              <article class="product-card">
+                <img src="images/areca.webp" alt="Пальма Арека" class="product-card__img">
+                <div class="product-card__body">
+                  <h3 class="product-card__title">Пальма Арека</h3>
+                  <p class="product-card__desc">Воздушная пальма для светлых комнат.</p>
+                  <p class="product-card__price">3 290 ₽</p>
+                  <button type="button" class="btn">В корзину</button>
+                </div>
+              </article>
             </div>
-          </article>
-        </div>
 
-        <div class="slider__slide">
-          <article class="product-card">
-            <img src="images/succulent.jpg" alt="Суккулент в керамическом горшке" class="product-card__img">
-            <div class="product-card__body">
-              <h3 class="product-card__title">Суккулент</h3>
-              <p class="product-card__desc">Минимум ухода, максимум уюта.</p>
-              <p class="product-card__price">690 ₽</p>
-              <button type="button" class="btn">В корзину</button>
+            <div class="slider__slide">
+              <article class="product-card">
+                <img src="images/succulent.jpg" alt="Суккулент в керамическом горшке" class="product-card__img">
+                <div class="product-card__body">
+                  <h3 class="product-card__title">Суккулент</h3>
+                  <p class="product-card__desc">Минимум ухода, максимум уюта.</p>
+                  <p class="product-card__price">690 ₽</p>
+                  <button type="button" class="btn">В корзину</button>
+                </div>
+              </article>
             </div>
-          </article>
-        </div>
 
-        <div class="slider__slide">
-          <article class="product-card">
-            <img src="images/cactus.jpg" alt="Кактус в горшке" class="product-card__img">
-            <div class="product-card__body">
-              <h3 class="product-card__title">Кактус</h3>
-              <p class="product-card__desc">Колючий друг для занятых.</p>
-              <p class="product-card__price">540 ₽</p>
-              <button type="button" class="btn">В корзину</button>
+            <div class="slider__slide">
+              <article class="product-card">
+                <img src="images/cactus.webp" alt="Кактус в горшке" class="product-card__img">
+                <div class="product-card__body">
+                  <h3 class="product-card__title">Кактус</h3>
+                  <p class="product-card__desc">Колючий друг для занятых.</p>
+                  <p class="product-card__price">540 ₽</p>
+                  <button type="button" class="btn">В корзину</button>
+                </div>
+              </article>
             </div>
-          </article>
-        </div>
 
-        <div class="slider__slide">
-          <article class="product-card">
-            <img src="images/sansevieria.jpg" alt="Сансевиерия" class="product-card__img">
-            <div class="product-card__body">
-              <h3 class="product-card__title">Сансевиерия</h3>
-              <p class="product-card__desc">Тень, засуха и забывчивость — не помеха.</p>
-              <p class="product-card__price">1 190 ₽</p>
-              <button type="button" class="btn">В корзину</button>
+            <div class="slider__slide">
+              <article class="product-card">
+                <img src="images/sansevieria.jpg" alt="Сансевиерия" class="product-card__img">
+                <div class="product-card__body">
+                  <h3 class="product-card__title">Сансевиерия</h3>
+                  <p class="product-card__desc">Тень, засуха и забывчивость — не помеха.</p>
+                  <p class="product-card__price">1 190 ₽</p>
+                  <button type="button" class="btn">В корзину</button>
+                </div>
+              </article>
             </div>
-          </article>
-        </div>
 
+          </div>
+        </div>
+        <button class="slider__arrow slider__arrow--next" id="slider-next" type="button" aria-label="Следующий слайд">›</button>
+        <div class="slider__dots" id="slider-dots"></div>
       </div>
-    </div>
-    <button class="slider__arrow slider__arrow--next" id="slider-next" type="button" aria-label="Следующий слайд">›</button>
-    <div class="slider__dots" id="slider-dots"></div>
-  </div>
-</section>
+    </section>
 
 
     <!-- ПОЧЕМУ ВЫБИРАЮТ НАС -->
@@ -479,6 +481,11 @@
     </div>
     <div id="cart-items-container" class="cart-sidebar__body"></div>
     <div class="cart-sidebar__footer">
+      <div class="cart-promo">
+        <input type="text" id="promo-input" placeholder="Промокод" class="order-form__input">
+        <button type="button" id="apply-promo" class="btn btn--outline btn--sm">Применить</button>
+      </div>
+      <p id="promo-message" class="promo-message"></p>
       <p class="cart-total">Итого: <span id="cart-total-price">0 ₽</span></p>
       <button id="checkout-btn" class="btn" style="width: 100%;">Оформить заказ</button>
     </div>

@@ -53,6 +53,9 @@
           <span class="cart-count" id="cart-count">0</span>
         </button>
       </div>
+        <button class="theme-toggle" id="theme-toggle" aria-label="Переключить тему">
+          <span id="theme-icon">🌙</span>
+        </button>
     </div>
   </header>
 
@@ -293,6 +296,11 @@
     </div>
     <div id="cart-items-container" class="cart-sidebar__body"></div>
     <div class="cart-sidebar__footer">
+      <div class="cart-promo">
+        <input type="text" id="promo-input" placeholder="Промокод" class="order-form__input">
+        <button type="button" id="apply-promo" class="btn btn--outline btn--sm">Применить</button>
+      </div>
+      <p id="promo-message" class="promo-message"></p>
       <p class="cart-total">Итого: <span id="cart-total-price">0 ₽</span></p>
       <button id="checkout-btn" class="btn" style="width: 100%;">Оформить заказ</button>
     </div>

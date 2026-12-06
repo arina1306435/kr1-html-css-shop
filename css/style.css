@@ -673,7 +673,7 @@ dialog::backdrop { background: rgba(26, 60, 26, 0.6); backdrop-filter: blur(3px)
 
 /* === СЛАЙДЕР === */
 .slider { position: relative; padding: 0 50px; max-width: 100%; overflow: hidden; }
-.slider__viewport { overflow: hidden; }
+.slider__viewport { overflow: hidden; width: 100% }
 .slider__track { display: flex; gap: 30px; transition: transform 0.5s ease; will-change: transform; }
 .slider__slide { flex: 0 0 calc((100% - 60px) / 3); min-width: 0; }
 .slider__slide .product-card__img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; height: auto; }
@@ -925,4 +925,206 @@ dialog::backdrop { background: rgba(26, 60, 26, 0.6); backdrop-filter: blur(3px)
 }
 @media (max-width: 576px) {
   .features-grid, .tips-grid { grid-template-columns: 1fr; }
+}
+.product-card { position: relative; }
+.product-card__fav {
+  position: absolute;
+  top: 15px;
+  left: 15px;
+  background: #fff;
+  border: none;
+  border-radius: 50%;
+  width: 36px;
+  height: 36px;
+  font-size: 18px;
+  cursor: pointer;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.2s;
+}
+.product-card__fav:hover { transform: scale(1.1); }
+/* === ИДЕАЛЬНАЯ ТЁМНАЯ ТЕМА === */
+
+/* 1. Общий фон и текст */
+body.dark-theme {
+  background-color: #121212;
+  background-image: none !important; /* Убираем паттерн */
+  color: #e0e0e0;
+}
+
+/* 2. Убираем белые полосы у секций и контейнеров */
+body.dark-theme .container {
+  background-color: transparent;
+}
+body.dark-theme .section:nth-of-type(even) {
+  background-color: #1e1e1e; /* Темный фон для четных секций вместо белого */
+  box-shadow: none;
+}
+
+/* 3. Карточки и блоки */
+body.dark-theme .hero__content,
+body.dark-theme .product-card,
+body.dark-theme .feature-card,
+body.dark-theme .tip-card,
+body.dark-theme .contacts-card,
+body.dark-theme .contacts-form-wrapper,
+body.dark-theme .delivery-feature,
+body.dark-theme .payment-card,
+body.dark-theme .cart-sidebar,
+body.dark-theme .catalog-filters {
+  background-color: #242424 !important; 
+  border-color: #333 !important; 
+  color: #ccc;
+}
+
+body.dark-theme .product-card__body {
+  background-color: #242424 !important;
+}
+
+/* 4. Заголовки (включая "Хиты продаж", "Наш оранжерейный сад" и т.д.) */
+body.dark-theme h1, 
+body.dark-theme h2, 
+body.dark-theme h3, 
+body.dark-theme h4,
+body.dark-theme .product-card__title,
+body.dark-theme .section__title,
+body.dark-theme .category-title,
+body.dark-theme .contact-form-title,
+body.dark-theme .delivery-section__title {
+  color: #ffffff !important;
+}
+
+/* 5. Текст описаний */
+body.dark-theme .product-card__desc,
+body.dark-theme .hero__text,
+body.dark-theme .footer-desc,
+body.dark-theme .tip-card__text,
+body.dark-theme .feature-card p {
+  color: #aaaaaa !important;
+}
+
+/* 6. Кнопки */
+body.dark-theme .btn--outline {
+  background-color: transparent !important;
+  color: #e8efe8 !important;
+  border-color: #5c7753 !important;
+}
+body.dark-theme .btn--outline:hover {
+  background-color: #5c7753 !important;
+  color: #fff !important;
+}
+body.dark-theme .btn {
+  background-color: #2e5e2e;
+  color: #fff;
+}
+
+/* 7. Корзина */
+body.dark-theme .cart-sidebar__header h2,
+body.dark-theme .cart-item__title {
+  color: #ffffff !important;
+}
+body.dark-theme .cart-sidebar__footer {
+  background-color: #1a1a1a !important;
+  border-top-color: #333;
+}
+body.dark-theme .cart-total {
+  color: #ffffff !important;
+}
+body.dark-theme .cart-item {
+  border-bottom-color: #333;
+}
+
+/* 8. Шапка */
+body.dark-theme .site-header {
+  background-color: #1e1e1e !important;
+  border-bottom-color: #333;
+}
+body.dark-theme .site-nav__link {
+  color: #e8efe8 !important;
+}
+body.dark-theme .site-logo {
+  color: #fff !important;
+}
+body.dark-theme .header-account-btn {
+  background-color: #333;
+}
+
+/* 9. Формы */
+body.dark-theme .order-form__input, 
+body.dark-theme .order-form__select, 
+body.dark-theme .order-form__textarea,
+body.dark-theme .catalog-search,
+body.dark-theme .catalog-selects select {
+  background-color: #2a2a2a !important;
+  color: #fff !important;
+  border-color: #444 !important;
+}
+
+/* 10. Модалки */
+body.dark-theme .order-dialog, 
+body.dark-theme .product-dialog, 
+body.dark-theme .success-dialog, 
+body.dark-theme .account-dialog {
+  background-color: #242424 !important;
+  color: #ccc;
+}
+body.dark-theme .modal-close {
+  color: #aaa;
+}
+body.dark-theme .order-dialog__title,
+body.dark-theme .product-dialog__title {
+  color: #fff !important;
+}
+
+/* 11. Слайдер */
+body.dark-theme .slider__arrow {
+  background-color: #333 !important;
+  color: #fff !important;
+  border-color: #555;
+}
+body.dark-theme .slider__arrow:hover {
+  background-color: #5c7753 !important;
+}
+body.dark-theme .slider__dot {
+  background-color: #555;
+}
+body.dark-theme .slider__dot.is-active {
+  background-color: #5c7753;
+}
+
+/* 12. Таблицы */
+body.dark-theme .product-table th {
+  background-color: #1a1a1a;
+}
+body.dark-theme .product-table td {
+  color: #ccc;
+  border-bottom-color: #333;
+}
+body.dark-theme .product-table {
+  background-color: #242424;
+}
+
+/* 13. Чат */
+body.dark-theme .chat-widget__window {
+  background-color: #242424;
+  border-color: #333;
+}
+body.dark-theme .chat-widget__messages {
+  background-color: #1a1a1a;
+}
+body.dark-theme .chat-widget__message {
+  background-color: #333;
+  color: #fff;
+}
+body.dark-theme .chat-widget__input-area {
+  background-color: #1a1a1a;
+  border-top-color: #333;
+}
+body.dark-theme .chat-widget__input {
+  background-color: #333;
+  color: #fff;
+  border-color: #555;
 }

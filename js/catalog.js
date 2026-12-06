@@ -228,3 +228,37 @@ document.addEventListener('DOMContentLoaded', () => {
   applyHashFilter();
   render();
 });
+      // ... после создания img ...
+      
+      // Кнопка избранного
+      const favBtn = document.createElement('button');
+      favBtn.className = 'product-card__fav';
+      favBtn.setAttribute('aria-label', 'Добавить в избранное');
+      
+      // Проверяем, есть ли товар в избранном
+      let favorites = JSON.parse(localStorage.getItem('zelenydom_favs')) || [];
+      if (favorites.includes(product.id)) {
+        favBtn.classList.add('is-active');
+        favBtn.innerHTML = '❤️'; // Закрашенное сердечко
+      } else {
+        favBtn.innerHTML = '🤍'; // Пустое сердечко
+      }
+
+      favBtn.addEventListener('click', (e) => {
+        e.stopPropagation(); // Чтобы не открывалась модалка
+        let favs = JSON.parse(localStorage.getItem('zelenydom_favs')) || [];
+        
+        if (favs.includes(product.id)) {
+          favs = favs.filter(id => id !== product.id); // Удаляем
+          favBtn.innerHTML = '🤍';
+          favBtn.classList.remove('is-active');
+        } else {
+          favs.push(product.id); // Добавляем
+          favBtn.innerHTML = '❤️';
+          favBtn.classList.add('is-active');
+        }
+        localStorage.setItem('zelenydom_favs', JSON.stringify(favs));
+      });
+
+      // Не забудьте добавить favBtn в card (например, перед img)
+      card.append(favBtn, img, body); 

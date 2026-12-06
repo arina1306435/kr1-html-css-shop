@@ -1,26 +1,26 @@
 document.addEventListener('DOMContentLoaded', () => {
   // === 1. СОСТОЯНИЕ КОРЗИНЫ ===
   let cart = JSON.parse(localStorage.getItem('zelenydom_cart')) || [];
+  let currentDiscount = 0; // Скидка в процентах
 
-  const cartCountEl   = document.getElementById('cart-count');
+  const cartCountEl = document.getElementById('cart-count');
   const cartContainer = document.getElementById('cart-items-container');
-  const cartTotalEl   = document.getElementById('cart-total-price');
-
-  const openBtn  = document.getElementById('open-cart');
+  const cartTotalEl = document.getElementById('cart-total-price');
+  
+  const openBtn = document.getElementById('open-cart');
   const closeBtn = document.getElementById('close-cart');
-  const overlay  = document.getElementById('cart-overlay');
-  const sidebar  = document.getElementById('cart-sidebar');
+  const overlay = document.getElementById('cart-overlay');
+  const sidebar = document.getElementById('cart-sidebar');
 
-  // === 2. ОТКРЫТИЕ/ЗАКРЫТИЕ (защита от отсутствия разметки) ===
+  // === 2. ОТКРЫТИЕ/ЗАКРЫТИЕ КОРЗИНЫ ===
   function toggleCart() {
-    if (!sidebar) return;
-    sidebar.classList.toggle('is-active');
+    if (sidebar) sidebar.classList.toggle('is-active');
     if (overlay) overlay.classList.toggle('is-active');
   }
 
-  if (openBtn)  openBtn.addEventListener('click', toggleCart);
+  if (openBtn) openBtn.addEventListener('click', toggleCart);
   if (closeBtn) closeBtn.addEventListener('click', toggleCart);
-  if (overlay)  overlay.addEventListener('click', toggleCart);
+  if (overlay) overlay.addEventListener('click', toggleCart);
 
   // === 3. СОХРАНЕНИЕ И ОТРИСОВКА ===
   function saveCart() {
@@ -29,91 +29,120 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   function updateCount() {
-    if (!cartCountEl) return;
-    const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
-    cartCountEl.textContent = totalItems;
-    // Скрываем бейдж, когда корзина пуста
-    cartCountEl.style.display = totalItems > 0 ? 'flex' : 'none';
+    if (cartCountEl) {
+      const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+      cartCountEl.textContent = totalItems;
+    }
   }
 
   function renderCart() {
     if (!cartContainer) return;
     cartContainer.innerHTML = '';
-
+    
     if (cart.length === 0) {
-      const empty = document.createElement('p');
-      empty.className = 'cart-empty';
-      empty.textContent = 'Ваша корзина пуста';
-      cartContainer.appendChild(empty);
+      cartContainer.innerHTML = '<p style="text-align:center; color:#888; margin-top:20px;">Ваша корзина пуста</p>';
       if (cartTotalEl) cartTotalEl.textContent = '0 ₽';
       updateCount();
       return;
     }
 
-    let totalPrice = 0;
+    // === ИСПОЛЬЗОВАНИЕ REDUCE ДЛЯ ПОДСЧЕТА СУММЫ ===
+    const subtotal = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+    const discountAmount = subtotal * (currentDiscount / 100);
+    const totalPrice = subtotal - discountAmount;
 
     cart.forEach((item, index) => {
-      totalPrice += item.price * item.quantity;
-
       const div = document.createElement('div');
       div.className = 'cart-item';
+      
+      // Безопасное создание элементов (без innerHTML для пользовательских данных)
+      const img = document.createElement('img');
+      img.src = item.image;
+      img.alt = item.title;
+      img.className = 'cart-item__img';
 
-      div.innerHTML = `
-        <img src="${item.image}" alt="${item.title}" class="cart-item__img">
-        <div class="cart-item__info">
-          <h4 class="cart-item__title">${item.title}</h4>
-          <p class="cart-item__price">${item.price.toLocaleString('ru-RU')} ₽</p>
-          <div class="cart-item__controls">
-            <button class="minus-btn" type="button" data-index="${index}" aria-label="Меньше">-</button>
-            <span>${item.quantity}</span>
-            <button class="plus-btn" type="button" data-index="${index}" aria-label="Больше">+</button>
-            <button class="cart-item__remove" type="button" data-index="${index}" aria-label="Удалить ${item.title} из корзины">
-  <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-    <polyline points="3 6 5 6 21 6"></polyline>
-    <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
-  </svg>
-</button>
-          </div>
-        </div>
-      `;
+      const info = document.createElement('div');
+      info.className = 'cart-item__info';
+
+      const title = document.createElement('h4');
+      title.className = 'cart-item__title';
+      title.textContent = item.title;
+
+      const price = document.createElement('p');
+      price.className = 'cart-item__price';
+      price.textContent = item.price.toLocaleString('ru-RU') + ' ₽';
+
+      const controls = document.createElement('div');
+      controls.className = 'cart-item__controls';
+
+      const minusBtn = document.createElement('button');
+      minusBtn.textContent = '-';
+      minusBtn.className = 'minus-btn';
+      minusBtn.setAttribute('data-index', index);
+
+      const qtySpan = document.createElement('span');
+      qtySpan.textContent = item.quantity;
+
+      const plusBtn = document.createElement('button');
+      plusBtn.textContent = '+';
+      plusBtn.className = 'plus-btn';
+      plusBtn.setAttribute('data-index', index);
+
+      const removeBtn = document.createElement('button');
+      removeBtn.textContent = 'Удалить';
+      removeBtn.className = 'cart-item__remove';
+      removeBtn.setAttribute('data-index', index);
+
+      controls.append(minusBtn, qtySpan, plusBtn, removeBtn);
+      info.append(title, price, controls);
+      div.append(img, info);
       cartContainer.appendChild(div);
     });
 
-    if (cartTotalEl) cartTotalEl.textContent = totalPrice.toLocaleString('ru-RU') + ' ₽';
+    if (cartTotalEl) {
+      if (currentDiscount > 0) {
+        cartTotalEl.textContent = `${totalPrice.toLocaleString('ru-RU')} ₽ (скидка ${currentDiscount}%)`;
+      } else {
+        cartTotalEl.textContent = totalPrice.toLocaleString('ru-RU') + ' ₽';
+      }
+    }
+    
     updateCount();
-  }
 
-  // Делегирование: один обработчик на контейнер
-  if (cartContainer) {
-    cartContainer.addEventListener('click', (e) => {
-      const btn = e.target.closest('button');
-      if (!btn) return;
-
-      const idx = Number(btn.dataset.index);
-      if (Number.isNaN(idx) || !cart[idx]) return;
-
-      if (btn.classList.contains('plus-btn')) {
+    // Обработчики кнопок
+    document.querySelectorAll('.plus-btn').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        const idx = e.target.getAttribute('data-index');
         cart[idx].quantity += 1;
         saveCart();
-      } else if (btn.classList.contains('minus-btn')) {
+      });
+    });
+
+    document.querySelectorAll('.minus-btn').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        const idx = e.target.getAttribute('data-index');
         if (cart[idx].quantity > 1) {
           cart[idx].quantity -= 1;
         } else {
           cart.splice(idx, 1);
         }
         saveCart();
-      } else if (btn.classList.contains('cart-item__remove')) {
+      });
+    });
+
+    document.querySelectorAll('.cart-item__remove').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        const idx = e.target.getAttribute('data-index');
         cart.splice(idx, 1);
         saveCart();
-      }
+      });
     });
   }
 
   // === 4. ДОБАВЛЕНИЕ В КОРЗИНУ ===
-  // catalog.js вызывает window.addToCart(product)
-  window.addToCart = function (product) {
+  window.addToCart = function(product) {
     const existingItem = cart.find(item => item.id === product.id);
-
+    
     if (existingItem) {
       existingItem.quantity += 1;
     } else {
@@ -125,29 +154,50 @@ document.addEventListener('DOMContentLoaded', () => {
         quantity: 1
       });
     }
-
+    
     saveCart();
-    toggleCart(); // открываем корзину, чтобы пользователь видел результат
+    if (sidebar && !sidebar.classList.contains('is-active')) {
+      toggleCart();
+    }
   };
 
-  // === 5. ОФОРМЛЕНИЕ ЗАКАЗА ===
-  const checkoutBtn = document.getElementById('checkout-btn');
-  if (checkoutBtn) {
-    checkoutBtn.addEventListener('click', () => {
-      if (cart.length === 0) return;
-
-      const successDialog = document.getElementById('success-dialog');
-      if (successDialog) {
-        successDialog.showModal();
+  // === 5. ЛОГИКА ПРОМОКОДА ===
+  const applyPromoBtn = document.getElementById('apply-promo');
+  if (applyPromoBtn) {
+    // Удаляем старый обработчик, чтобы не дублировался при каждом рендере
+    const newBtn = applyPromoBtn.cloneNode(true);
+    applyPromoBtn.parentNode.replaceChild(newBtn, applyPromoBtn);
+    
+    newBtn.addEventListener('click', () => {
+      const promoInput = document.getElementById('promo-input').value.trim().toUpperCase();
+      const promoMsg = document.getElementById('promo-message');
+      
+      if (promoInput === 'GREEN10') {
+        currentDiscount = 10;
+        if (promoMsg) { promoMsg.textContent = 'Промокод применен! Скидка 10%'; promoMsg.style.color = 'green'; }
       } else {
-        alert('Заказ оформлен!');
+        currentDiscount = 0;
+        if (promoMsg) { promoMsg.textContent = 'Неверный промокод'; promoMsg.style.color = 'red'; }
       }
-
-      cart = [];
-      saveCart();
-      toggleCart();
+      renderCart(); // Пересчитываем
     });
   }
 
+  // === 6. ОФОРМЛЕНИЕ ЗАКАЗА ===
+  const checkoutBtn = document.getElementById('checkout-btn');
+  if (checkoutBtn) {
+    checkoutBtn.addEventListener('click', () => {
+      if (cart.length > 0) {
+        // В будущем здесь будет переход на страницу order.html
+        const orderDialog = document.getElementById('order-dialog');
+        if (orderDialog) {
+            orderDialog.showModal();
+            toggleCart(); // Закрываем корзину
+        }
+      }
+    });
+  }
+
+  // Инициализация
   renderCart();
 });

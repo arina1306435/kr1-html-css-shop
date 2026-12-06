@@ -484,3 +484,34 @@ body { overflow-x: hidden; }
   }
   .delivery-feature:last-child { grid-column: 1 / -1; }
 }
+/* ============================================================
+   ПРАВКИ: корзина слева от «Войти», сетки 2×2 на мобильном
+   ============================================================ */
+
+@media (max-width: 768px) {
+  .header-cart-btn { order: -1; } /* корзина перед «Войти» */
+}
+
+@media (max-width: 576px) {
+  .features-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 12px;
+  }
+  .feature-card { padding: 16px 10px; }
+  .feature-icon { font-size: 26px; }
+  .feature-card h3 { font-size: 16px; margin-bottom: 8px; }
+  .feature-card p { font-size: 13px; }
+
+  .payment-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 12px;
+  }
+  .payment-grid h3 { font-size: 17px; }
+  .payment-grid p { font-size: 13px; }
+
+  .delivery-features {
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 12px;
+  }
+  .delivery-feature:last-child { grid-column: 1 / -1; }
+}
