@@ -90,6 +90,16 @@
         <p>Если растение не приживется за 14 дней — заменим бесплатно.</p>
       </div>
     </div>
+        <!-- ФИЧА GO: СЛУЧАЙНЫЙ СОВЕТ -->
+    <section class="section" style="margin-top: 40px;">
+      <div class="tip-from-go-wrapper">
+        <h2 class="section__title">Совет дня от нашего флориста</h2>
+        <div class="go-tip-container">
+          <button id="get-tip-btn" class="btn btn--outline">✨ Получить случайный совет</button>
+          <div id="tip-container" class="go-tip-text" hidden></div>
+        </div>
+      </div>
+    </section>
   </main>
 
   <footer class="site-footer">
@@ -274,6 +284,38 @@
   <script src="js/cart.js" defer></script>
   <script src="js/main.js" defer></script>
   <script src="js/auth.js" defer></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const getTipBtn = document.getElementById('get-tip-btn');
+      const tipContainer = document.getElementById('tip-container');
+
+      if (getTipBtn) {
+        getTipBtn.addEventListener('click', async () => {
+          getTipBtn.textContent = 'Загрузка...';
+          getTipBtn.disabled = true;
+
+          try {
+            // Запрос к Go-серверу
+            const response = await fetch('http://localhost:8080/api/tip');
+            if (!response.ok) throw new Error('Сервер не ответил');
+            
+            const data = await response.json();
+            
+            tipContainer.hidden = false;
+            tipContainer.textContent = '🌿 ' + data.tip;
+            getTipBtn.textContent = '✨ Получить еще один совет';
+          } catch (error) {
+            tipContainer.hidden = false;
+            tipContainer.textContent = 'Не удалось получить совет. Убедитесь, что сервер Go запущен.';
+            tipContainer.style.color = '#d9534f';
+            getTipBtn.textContent = '✨ Получить случайный совет';
+          } finally {
+            getTipBtn.disabled = false;
+          }
+        });
+      }
+    });
+  </script>
 
 </body>
 </html>

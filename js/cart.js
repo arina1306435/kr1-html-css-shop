@@ -40,7 +40,7 @@ document.addEventListener('DOMContentLoaded', () => {
     cartContainer.innerHTML = '';
     
     if (cart.length === 0) {
-      cartContainer.innerHTML = '<p style="text-align:center; color:#888; margin-top:20px;">Ваша корзина пуста</p>';
+      cartContainer.innerHTML = '<p class="cart-empty">Ваша корзина пуста</p>';
       if (cartTotalEl) cartTotalEl.textContent = '0 ₽';
       updateCount();
       return;
@@ -55,7 +55,6 @@ document.addEventListener('DOMContentLoaded', () => {
       const div = document.createElement('div');
       div.className = 'cart-item';
       
-      // Безопасное создание элементов (без innerHTML для пользовательских данных)
       const img = document.createElement('img');
       img.src = item.image;
       img.alt = item.title;
@@ -109,7 +108,7 @@ document.addEventListener('DOMContentLoaded', () => {
     
     updateCount();
 
-    // Обработчики кнопок
+    // Обработчики кнопок +/-
     document.querySelectorAll('.plus-btn').forEach(btn => {
       btn.addEventListener('click', (e) => {
         const idx = e.target.getAttribute('data-index');
@@ -164,7 +163,6 @@ document.addEventListener('DOMContentLoaded', () => {
   // === 5. ЛОГИКА ПРОМОКОДА ===
   const applyPromoBtn = document.getElementById('apply-promo');
   if (applyPromoBtn) {
-    // Удаляем старый обработчик, чтобы не дублировался при каждом рендере
     const newBtn = applyPromoBtn.cloneNode(true);
     applyPromoBtn.parentNode.replaceChild(newBtn, applyPromoBtn);
     
@@ -179,22 +177,45 @@ document.addEventListener('DOMContentLoaded', () => {
         currentDiscount = 0;
         if (promoMsg) { promoMsg.textContent = 'Неверный промокод'; promoMsg.style.color = 'red'; }
       }
-      renderCart(); // Пересчитываем
+      renderCart(); 
     });
   }
 
-  // === 6. ОФОРМЛЕНИЕ ЗАКАЗА ===
+  // === 6. ОФОРМЛЕНИЕ ЗАКАЗА  ===
   const checkoutBtn = document.getElementById('checkout-btn');
   if (checkoutBtn) {
-    checkoutBtn.addEventListener('click', () => {
-      if (cart.length > 0) {
-        // В будущем здесь будет переход на страницу order.html
-        const orderDialog = document.getElementById('order-dialog');
-        if (orderDialog) {
-            orderDialog.showModal();
-            toggleCart(); // Закрываем корзину
+    checkoutBtn.addEventListener('click', async () => {
+      if (cart.length === 0) return;
+
+      const orderData = {
+        items: cart,
+        total: cart.reduce((sum, item) => sum + (item.price * item.quantity), 0)
+      };
+
+      try {
+        const response = await fetch('http://localhost:8080/api/order', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify(orderData)
+        });
+
+        if (response.ok) {
+          console.log("Заказ успешно отправлен на сервер");
+          alert("Заказ оформлен! (Сервер Go получил данные)");
+        } else {
+          throw new Error('Ошибка сервера');
         }
+      } catch (error) {
+        console.log("Go-сервер не найден. Имитация отправки заказа.");
+        alert("Заказ оформлен! (Локально)");
       }
+
+      cart = [];
+      currentDiscount = 0; 
+      saveCart();
+      toggleCart(); 
     });
   }
 

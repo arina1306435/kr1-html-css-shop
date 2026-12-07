@@ -1128,3 +1128,71 @@ body.dark-theme .chat-widget__input {
   color: #fff;
   border-color: #555;
 }
+/* === СТИЛИ ДЛЯ СОВЕТА ОТ GO-СЕРВЕРА === */
+.tip-from-go-wrapper {
+  max-width: 800px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.go-tip-container {
+  background-color: #f9f6f0;
+  padding: 40px 30px;
+  border-radius: 12px;
+  border-left: 6px solid #d4a373;
+  box-shadow: 0 10px 30px rgba(26, 60, 26, 0.08);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+
+.go-tip-text {
+  font-size: 20px;
+  font-family: 'Playfair Display', serif;
+  color: #1a3c1a;
+  line-height: 1.5;
+  font-style: italic;
+  animation: slideIn 0.5s ease forwards;
+}
+/* === ПАГИНАЦИЯ === */
+.pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  margin-top: 40px;
+  margin-bottom: 40px;
+}
+
+.pagination__btn {
+  width: 40px;
+  height: 40px;
+  border: 1px solid #d1dcd1;
+  background-color: #fff;
+  color: #1a3c1a;
+  font-weight: 600;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Inter', sans-serif;
+}
+
+.pagination__btn:hover:not(:disabled) {
+  background-color: #e8efe8;
+  border-color: #1a3c1a;
+}
+
+.pagination__btn.is-active {
+  background-color: #1a3c1a;
+  color: #fff;
+  border-color: #1a3c1a;
+}
+
+.pagination__btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}

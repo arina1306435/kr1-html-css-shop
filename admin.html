@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Админ-панель — Зеленый дом</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .admin-container { max-width: 600px; margin: 40px auto; padding: 20px; background: #fff; border-radius: 8px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); }
+        .admin-form { display: flex; flex-direction: column; gap: 15px; }
+        .admin-input { padding: 10px; border: 1px solid #ccc; border-radius: 4px; font-family: inherit; }
+        .admin-btn { padding: 12px; background: #1a3c1a; color: #fff; border: none; border-radius: 4px; cursor: pointer; font-weight: bold; }
+        .admin-btn:hover { background: #2e5e2e; }
+        .admin-result { margin-top: 20px; padding: 15px; background: #e8efe8; border-radius: 4px; color: #1a3c1a; }
+        .tip-box { margin-top: 30px; padding: 20px; background: #fdf8e4; border-left: 5px solid #d4a373; font-style: italic; }
+    </style>
+</head>
+<body>
+    <div class="admin-container">
+        <h1 class="section__title">Панель управления</h1>
+        
+        <h2>Добавить товар</h2>
+        <form id="add-product-form" class="admin-form">
+            <input type="text" id="p-title" placeholder="Название (например, Алоэ)" class="admin-input" required>
+            <input type="number" id="p-price" placeholder="Цена (например, 500)" class="admin-input" required>
+            <input type="text" id="p-desc" placeholder="Описание" class="admin-input">
+            <input type="text" id="p-image" placeholder="Путь к картинке (images/aloe.jpg)" class="admin-input">
+            <button type="submit" class="admin-btn">Добавить товар на сервер</button>
+        </form>
+        <div id="result" class="admin-result" hidden></div>
+
+
+    </div>
+
+    <script>
+        const form = document.getElementById('add-product-form');
+        const resultDiv = document.getElementById('result');
+        const tipBtn = document.getElementById('get-tip-btn');
+        const tipContainer = document.getElementById('tip-container');
+
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const newProduct = {
+                title: document.getElementById('p-title').value,
+                price: parseInt(document.getElementById('p-price').value),
+                desc: document.getElementById('p-desc').value,
+                image: document.getElementById('p-image').value
+            };
+
+            try {
+                const response = await fetch('http://localhost:8080/api/products', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(newProduct)
+                });
+
+                if (response.ok) {
+                    const data = await response.json();
+                    resultDiv.hidden = false;
+                    resultDiv.innerHTML = `✅ Товар "<b>${data.title}</b>" успешно добавлен на сервер!`;
+                    form.reset();
+                }
+            } catch (error) {
+                resultDiv.hidden = false;
+                resultDiv.style.background = '#fdf2f2';
+                resultDiv.style.color = '#d9534f';
+                resultDiv.textContent = 'Ошибка: сервер Go не запущен!';
+            }
+        });
+
+    </script>
+</body>
+</html>
