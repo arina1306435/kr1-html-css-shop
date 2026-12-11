@@ -43,17 +43,8 @@
       </nav>
 
       <div class="header-actions">
-        <button class="header-account-btn" id="account-btn" aria-label="Войти в аккаунт">
-          <span id="account-btn-text">Войти</span>
-        </button>
-        <button class="header-cart-btn" id="open-cart" aria-label="Открыть корзину">
-          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
-            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
-            <line x1="3" y1="6" x2="21" y2="6"></line>
-            <path d="M16 10a4 4 0 0 1-8 0"></path>
-          </svg>
-          <span class="cart-count" id="cart-count">0</span>
-        </button>
+        <div id="react-theme-root"></div>
+        <div id="react-cart-root"></div>
       </div>
         <button class="theme-toggle" id="theme-toggle" aria-label="Переключить тему">
           <span id="theme-icon">🌙</span>
@@ -287,6 +278,7 @@
         <p>&copy; 2026 Зеленый дом. Все права защищены.</p>
       </div>
     </div>
+    <div id="react-visits-root"></div>
   </footer>
 
   <!-- КНОПКА НАВЕРХ -->
@@ -496,5 +488,12 @@
   <script src="js/main.js" defer></script>
   <script src="js/validation.js" defer></script>
   <script src="js/auth.js" defer></script>
+  <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+  <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+  <script type="text/babel" src="js/react-theme.js"></script>
+  <script type="text/babel" src="js/react-cart.js"></script>
+  <script type="text/babel" src="js/react-form.js"></script>
+  <script type="text/babel" src="js/react-visits.js"></script>
 </body>
 </html>

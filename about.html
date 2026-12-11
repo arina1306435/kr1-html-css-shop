@@ -36,6 +36,9 @@
         </ul>
       </nav>
       <div class="header-actions">
+        <div id="react-theme-root"></div>
+        <div id="react-cart-root"></div>
+      </div>
         <button class="header-account-btn" id="account-btn" aria-label="Войти в аккаунт">
           <span id="account-btn-text">Войти</span>
         </button>
@@ -47,7 +50,6 @@
           </svg>
           <span class="cart-count" id="cart-count">0</span>
         </button>
-      </div>
         <button class="theme-toggle" id="theme-toggle" aria-label="Переключить тему">
           <span id="theme-icon">🌙</span>
         </button>
@@ -62,6 +64,7 @@
       </div>
       <div class="about-block__content">
         <h2 style="margin-top: 0;">Наша история</h2>
+        <div id="react-tip-root"></div>
         <p style="font-size: 17px; color: #555; margin-bottom: 15px;">
           «Зеленый дом» начался с маленькой теплицы в Подмосковье более 10 лет назад. Мы сами выращиваем растения, следим за каждым листочком и принципиально не используем вредную химию для ускорения роста.
         </p>
@@ -316,6 +319,9 @@
       }
     });
   </script>
-
+  <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+  <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+  <script type="text/babel" src="js/react-tip.js"></script>
 </body>
 </html>
