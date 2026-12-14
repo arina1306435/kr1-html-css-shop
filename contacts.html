@@ -47,9 +47,6 @@
         <!-- Сюда React монтирует корзину -->
         <div id="react-cart-root"></div>
       </div>
-        <button class="header-account-btn" id="account-btn" aria-label="Войти в аккаунт">
-          <span id="account-btn-text">Войти</span>
-        </button>
         <button class="header-cart-btn" id="open-cart" aria-label="Открыть корзину">
           <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
             <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
@@ -60,6 +57,12 @@
         </button>
         <button class="theme-toggle" id="theme-toggle" aria-label="Переключить тему">
           <span id="theme-icon">🌙</span>
+        </button>
+        <button class="header-account-btn header-account-btn--icon" id="account-btn" aria-label="Войти в аккаунт" title="Войти в аккаунт">
+          <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+            <circle cx="12" cy="7" r="4"></circle>
+          </svg>
         </button>
     </div>
   </header>
@@ -135,6 +138,7 @@
     <!-- Доставка и оплата -->
     <section class="delivery-on-contacts">
       <h2 class="section__title">Доставка и оплата</h2>
+      <div id="react-delivery-calc-root"></div>
       <div id="react-delivery-calc-root"></div>
       <div class="delivery-features">
         <div class="delivery-feature">
@@ -279,5 +283,6 @@
   <script src="js/main.js"></script>
   <script src="js/auth.js"></script>
   <script type="text/babel" src="js/react-delivery-calc.js"></script>
+<script type="text/babel" src="js/react-delivery-calc.js"></script>
 </body>
 </html>

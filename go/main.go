@@ -91,9 +91,41 @@ func getRandomTip(w http.ResponseWriter, r *http.Request) {
 	sendJSON(w, http.StatusOK, map[string]string{"tip": tip})
 }
 
+// Обработчик для оформления заказа
+func orderHandler(w http.ResponseWriter, r *http.Request) {
+	// Разрешаем CORS
+	w.Header().Set("Access-Control-Allow-Origin", "*")
+	w.Header().Set("Access-Control-Allow-Methods", "POST, OPTIONS")
+	w.Header().Set("Access-Control-Allow-Headers", "Content-Type")
+
+	// Обработка Preflight-запроса
+	if r.Method == http.MethodOptions {
+		w.WriteHeader(http.StatusOK)
+		return
+	}
+
+	if r.Method != http.MethodPost {
+		sendJSON(w, http.StatusMethodNotAllowed, map[string]string{"error": "Метод не поддерживается"})
+		return
+	}
+
+	body, err := io.ReadAll(r.Body)
+	if err != nil {
+		sendJSON(w, http.StatusBadRequest, map[string]string{"error": "Ошибка чтения тела запроса"})
+		return
+	}
+
+	fmt.Println("Получен новый заказ от клиента:", string(body))
+
+	sendJSON(w, http.StatusOK, map[string]string{
+		"status":  "ok",
+		"message": "Заказ успешно принят сервером",
+	})
+}
 func main() {
 	http.HandleFunc("/api/products", productsHandler)
 	http.HandleFunc("/api/tip", getRandomTip)
+	http.HandleFunc("/api/order", orderHandler)
 
 	port := ":8080"
 	fmt.Printf("Сервер запущен на порту %s\n", port)
